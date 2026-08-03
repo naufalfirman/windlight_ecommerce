@@ -15,11 +15,30 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // 1. Users
+        User::firstOrCreate(
+            ['email' => 'admin@windlight.com'],
+            [
+                'name'     => 'Admin Windlight',
+                'password' => bcrypt('password'),
+                'role'     => 'admin',
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        User::firstOrCreate(
+            ['email' => 'customer@windlight.com'],
+            [
+                'name'     => 'Customer Demo',
+                'password' => bcrypt('password'),
+                'role'     => 'customer',
+            ]
+        );
+
+        $this->call([
+            UserSeeder::class,
+            CategorySeeder::class,
+            ProductSeeder::class,
+            OrderSeeder::class,
         ]);
     }
 }

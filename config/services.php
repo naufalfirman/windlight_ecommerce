@@ -35,4 +35,21 @@ return [
         ],
     ],
 
+    'rajaongkir' => [
+        'api_key' => env('RAJAONGKIR_API_KEY'),
+        'base_url' => env('RAJAONGKIR_BASE_URL', 'https://api.rajaongkir.com/starter'),
+    ],
+
+    'midtrans' => [
+        'server_key' => env('MIDTRANS_SERVER_KEY'),
+        'client_key' => env('MIDTRANS_CLIENT_KEY'),
+        'is_production' => env('MIDTRANS_IS_PRODUCTION', false),
+    ],
+
+    'fonnte' => [
+        'api_key'     => env('FONNTE_API_KEY'),
+        'sender'      => env('FONNTE_SENDER_NUMBER'), // nomor HP yang terhubung ke Fonnte (format: 628xxx)
+        'store_name'  => env('FONNTE_STORE_NAME', 'Windlight'),
+    ],
+
 ];
