@@ -2,16 +2,14 @@
 
 @section('content')
     {{-- Hero Section --}}
-    <div class="relative bg-gray-900 overflow-hidden aspect-[16/9] sm:aspect-auto sm:h-[60vh] lg:h-[80vh] flex items-center justify-center"
+    <div class="relative bg-gray-900 overflow-hidden h-[70vh] sm:h-[80vh] flex items-center justify-center"
          x-data="{ 
             activeSlide: 0, 
             slides: [
-                '{{ asset('images/background/background_3.PNG') }}',
-                '{{ asset('images/background/background_1.png') }}',
-                // Tambahkan URL gambar lain di sini dengan format:
-                '{{ asset('images/background/background_2.PNG') }}',
-                '{{ asset('images/background/background_4.PNG') }}',
-                '{{ asset('images/background/background_5.PNG') }}',
+                { desktop: '{{ asset('images/background/background_3.PNG') }}', mobile: '{{ asset('images/background/background_3_mobile.png') }}' },
+                { desktop: '{{ asset('images/background/background_1.png') }}', mobile: '{{ asset('images/background/background_1_mobile.png') }}' },
+                { desktop: '{{ asset('images/background/background_2.PNG') }}', mobile: '{{ asset('images/background/background_2_mobile.png') }}' },
+                { desktop: '{{ asset('images/background/background_4.PNG') }}', mobile: '{{ asset('images/background/background_4_mobile.png') }}' },
             ],
             init() {
                 if(this.slides.length > 1) {
@@ -24,10 +22,14 @@
          
         {{-- Background Slider --}}
         <template x-for="(slide, index) in slides" :key="index">
-            <img :src="slide" 
-                 class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-in-out"
-                 :class="activeSlide === index ? 'opacity-100' : 'opacity-0'"
-                 alt="Banner Slide">
+            <picture class="absolute inset-0 w-full h-full"
+                     :class="activeSlide === index ? 'opacity-100' : 'opacity-0'"
+                     style="transition: opacity 1s ease-in-out;">
+                <source :srcset="slide.mobile" media="(max-width: 640px)">
+                <img :src="slide.desktop"
+                     class="w-full h-full object-cover object-center"
+                     alt="Banner Slide">
+            </picture>
         </template>
         
         {{-- Dark Overlay agar tulisan tetap terbaca --}}
