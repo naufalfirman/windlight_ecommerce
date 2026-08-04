@@ -16,6 +16,7 @@ class ProductService
             ->with(['category', 'images'])
             ->when($search, fn ($q) => $q->where('name', 'like', "%{$search}%"))
             ->when($categoryId, fn ($q) => $q->where('category_id', $categoryId))
+            ->orderBy('sort_order', 'asc')
             ->latest()
             ->paginate($perPage);
     }
@@ -27,7 +28,7 @@ class ProductService
             ->with(['category', 'images'])
             ->when($search, fn ($q) => $q->where('name', 'like', "%{$search}%"))
             ->when($categorySlug, fn ($q) => $q->whereHas('category', fn ($c) => $c->where('slug', $categorySlug)))
-            ->when($sort === 'latest', fn ($q) => $q->latest())
+            ->when($sort === 'latest', fn ($q) => $q->orderBy('sort_order', 'asc')->latest())
             ->when($sort === 'price_asc', fn ($q) => $q->orderBy('price', 'asc'))
             ->when($sort === 'price_desc', fn ($q) => $q->orderBy('price', 'desc'))
             ->paginate($perPage);
@@ -38,6 +39,7 @@ class ProductService
         return Product::query()
             ->where('status', true)
             ->with(['category', 'images'])
+            ->orderBy('sort_order', 'asc')
             ->latest() // In a real app, maybe filter by a 'featured' boolean or top sales
             ->take($limit)
             ->get();

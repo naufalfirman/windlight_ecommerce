@@ -45,6 +45,7 @@
                         <th class="text-left px-6 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Category</th>
                         <th class="text-left px-6 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Price</th>
                         <th class="text-left px-6 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Stock</th>
+                        <th class="text-left px-6 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Sort Order</th>
                         <th class="text-left px-6 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
                         <th class="text-right px-6 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Actions</th>
                     </tr>
@@ -78,6 +79,9 @@
                                 <span class="text-sm {{ $product->stock <= 5 ? 'text-red-600 font-medium' : 'text-gray-700' }}">
                                     {{ $product->stock }}
                                 </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-700">
+                                {{ $product->sort_order }}
                             </td>
                             <td class="px-6 py-4">
                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
@@ -170,6 +174,14 @@
                             <input wire:model="weight" type="number" min="1" placeholder="500"
                                    class="w-full px-4 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
                             @error('weight') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Sort Order</label>
+                            <input wire:model="sort_order" type="number" placeholder="0"
+                                   class="w-full px-4 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <p class="mt-1 text-xs text-gray-400">Lower number appears first.</p>
+                            @error('sort_order') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                         </div>
 
                         <div class="sm:col-span-2">

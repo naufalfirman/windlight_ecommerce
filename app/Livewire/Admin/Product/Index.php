@@ -29,6 +29,7 @@ class Index extends Component
     public $description = '';
     public $note_to_buyer = '';
     public $status = true;
+    public $sort_order = 0;
     public $newImages = [];
     
     // Variants
@@ -62,8 +63,9 @@ class Index extends Component
 
     public function openCreate()
     {
-        $this->reset(['productId', 'name', 'category_id', 'price', 'stock', 'weight', 'description', 'note_to_buyer', 'status', 'newImages', 'isEditing', 'variants']);
+        $this->reset(['productId', 'name', 'category_id', 'price', 'stock', 'weight', 'description', 'note_to_buyer', 'status', 'sort_order', 'newImages', 'isEditing', 'variants']);
         $this->status = true;
+        $this->sort_order = 0;
         $this->showModal = true;
     }
 
@@ -81,6 +83,7 @@ class Index extends Component
         $this->description = $product->description;
         $this->note_to_buyer = $product->note_to_buyer;
         $this->status = $product->status;
+        $this->sort_order = $product->sort_order;
         
         foreach ($product->variants as $v) {
             $this->variants[] = [
@@ -106,6 +109,7 @@ class Index extends Component
             'description' => 'nullable|string',
             'note_to_buyer' => 'nullable|string',
             'status' => 'boolean',
+            'sort_order' => 'required|integer',
             'newImages.*' => 'nullable|image|max:5120',
             'variants.*.size' => 'nullable|string|max:50',
             'variants.*.color' => 'nullable|string|max:50',
@@ -122,6 +126,7 @@ class Index extends Component
             'description' => $this->description,
             'note_to_buyer' => $this->note_to_buyer,
             'status' => $this->status,
+            'sort_order' => $this->sort_order,
         ];
 
         if ($this->isEditing) {

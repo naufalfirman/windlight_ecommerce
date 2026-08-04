@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['category_id', 'name', 'slug', 'description', 'note_to_buyer', 'price', 'stock', 'weight', 'status'])]
+#[Fillable(['category_id', 'name', 'slug', 'description', 'note_to_buyer', 'price', 'stock', 'weight', 'status', 'sort_order'])]
 class Product extends Model
 {
     protected function casts(): array
@@ -17,6 +17,7 @@ class Product extends Model
             'price' => 'decimal:2',
             'stock' => 'integer',
             'weight' => 'integer',
+            'sort_order' => 'integer',
             'status' => 'boolean',
         ];
     }
