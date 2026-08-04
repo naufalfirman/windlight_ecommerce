@@ -8,9 +8,9 @@
         <div class="absolute inset-0 bg-black/75"></div>
         {{-- Content --}}
         <div class="relative z-10 text-center px-4">
-            <h1 class="text-white uppercase tracking-widest drop-shadow-lg font-serif" style="font-size: clamp(1.5rem, 5vw, 3rem);">Koleksi</h1>
+            <h1 class="text-white uppercase tracking-widest drop-shadow-lg font-serif" style="font-size: clamp(1.5rem, 5vw, 3rem);">Product</h1>
             <div class="w-12 h-0.5 bg-white/60 mx-auto mt-3 mb-3"></div>
-            <p class="text-white/80 uppercase tracking-widest" style="font-size: clamp(0.65rem, 1.5vw, 0.875rem);">Jelajahi koleksi lengkap produk berkualitas tinggi kami.</p>
+            <p class="text-white/80 uppercase tracking-widest" style="font-size: clamp(0.65rem, 1.5vw, 0.875rem);">Windlight Exclusive Brand</p>
         </div>
     </div>
 
@@ -30,7 +30,7 @@
             {{-- Sidebar Filters (Hidden on Mobile) --}}
             <aside id="mobile-filter" class="hidden lg:block w-full lg:w-64 flex-shrink-0">
                 <div class="bg-white lg:sticky lg:top-24 mb-6 lg:mb-0">
-                    <h3 class="text-xs font-bold text-black mb-6 uppercase tracking-widest border-b border-gray-100 pb-4">Saring</h3>
+                    <h3 class="text-xs font-bold text-black mb-6 uppercase tracking-widest border-b border-gray-100 pb-4">Filter</h3>
                     
                     <form action="{{ url('/products') }}" method="GET" id="filter-form">
                         @if(request('search'))
