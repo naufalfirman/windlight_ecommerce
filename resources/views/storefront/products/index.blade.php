@@ -3,7 +3,10 @@
 @section('content')
 <div class="bg-white min-h-screen pb-24">
     {{-- Header with Background Image --}}
-    <div class="relative overflow-hidden border-b border-gray-200 flex items-center justify-center" style="height: 40vh; background-image: url('{{ asset('images/background/background_3.PNG') }}'); background-size: cover; background-position: center;">
+    <div class="relative overflow-hidden border-b border-gray-200 flex items-center justify-center aspect-[16/9] sm:aspect-auto sm:h-[40vh]">
+        {{-- Background Image --}}
+        <img src="{{ asset('images/background/background_3.PNG') }}" class="absolute inset-0 w-full h-full object-cover object-center" alt="Products Banner">
+        
         {{-- Dark Overlay --}}
         <div class="absolute inset-0 bg-black/75"></div>
         {{-- Content --}}

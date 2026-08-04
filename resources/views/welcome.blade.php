@@ -2,7 +2,7 @@
 
 @section('content')
     {{-- Hero Section --}}
-    <div class="relative bg-gray-900 overflow-hidden h-[70vh] sm:h-[80vh] flex items-center justify-center"
+    <div class="relative bg-gray-900 overflow-hidden aspect-[16/9] sm:aspect-auto sm:h-[60vh] lg:h-[80vh] flex items-center justify-center"
          x-data="{ 
             activeSlide: 0, 
             slides: [
@@ -24,10 +24,10 @@
          
         {{-- Background Slider --}}
         <template x-for="(slide, index) in slides" :key="index">
-            <div class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out"
+            <img :src="slide" 
+                 class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-in-out"
                  :class="activeSlide === index ? 'opacity-100' : 'opacity-0'"
-                 :style="`background-image: url('${slide}')`">
-            </div>
+                 alt="Banner Slide">
         </template>
         
         {{-- Dark Overlay agar tulisan tetap terbaca --}}
