@@ -106,7 +106,7 @@ class Index extends Component
             'description' => 'nullable|string',
             'note_to_buyer' => 'nullable|string',
             'status' => 'boolean',
-            'newImages.*' => 'nullable|image|max:2048',
+            'newImages.*' => 'nullable|image|max:5120',
             'variants.*.size' => 'nullable|string|max:50',
             'variants.*.color' => 'nullable|string|max:50',
             'variants.*.stock' => 'required|integer|min:0',

@@ -229,7 +229,7 @@
                             <label class="block text-sm font-medium text-gray-700 mb-1">Images</label>
                             <input wire:model="newImages" type="file" multiple accept="image/*"
                                    class="w-full text-sm text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
-                            <p class="mt-1 text-xs text-gray-400">Max 2MB per image. JPG, PNG, or WebP. You can select multiple images.</p>
+                            <p class="mt-1 text-xs text-gray-400">Max 5MB per image. JPG, PNG, or WebP. You can select multiple images.</p>
                             @error('newImages.*') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                         </div>
 

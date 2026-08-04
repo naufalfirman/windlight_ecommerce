@@ -29,7 +29,21 @@
                 <div class="w-full lg:w-1/2 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-gray-100">
                     <div class="aspect-[4/3] bg-gray-50 rounded-2xl overflow-hidden relative mb-4">
                         @if($product->images->first())
-                            <img id="main-image" src="{{ Storage::url($product->images->first()->image) }}" alt="{{ $product->name }}" class="w-full h-full object-cover">
+                            <img id="main-image" src="{{ Storage::url($product->images->first()->image) }}" alt="{{ $product->name }}" class="w-full h-full object-cover transition-opacity duration-300">
+                            
+                            {{-- Image Navigation --}}
+                            @if($product->images->count() > 1)
+                                <button onclick="prevImage()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-black p-2 rounded-full shadow-sm backdrop-blur-sm transition-all focus:outline-none">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                                    </svg>
+                                </button>
+                                <button onclick="nextImage()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-black p-2 rounded-full shadow-sm backdrop-blur-sm transition-all focus:outline-none">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                                      <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                                    </svg>
+                                </button>
+                            @endif
                         @else
                             <div class="w-full h-full flex items-center justify-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-20 h-20 text-gray-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -42,21 +56,53 @@
                     {{-- Thumbnails (If more than 1 image) --}}
                     @if($product->images->count() > 1)
                         <div class="flex gap-4 overflow-x-auto pb-2" id="thumbnail-container">
-                            @foreach($product->images as $image)
-                                <button onclick="changeMainImage(this, '{{ Storage::url($image->image) }}')" class="thumbnail-btn w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden border-2 {{ $loop->first ? 'border-black' : 'border-transparent hover:border-gray-200' }} transition-colors">
+                            @foreach($product->images as $index => $image)
+                                <button onclick="changeMainImage({{ $index }})" data-index="{{ $index }}" data-src="{{ Storage::url($image->image) }}" class="thumbnail-btn w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden border-2 {{ $loop->first ? 'border-black' : 'border-transparent hover:border-gray-200' }} transition-colors focus:outline-none">
                                     <img src="{{ Storage::url($image->image) }}" alt="Thumbnail" class="w-full h-full object-cover pointer-events-none">
                                 </button>
                             @endforeach
                         </div>
                         <script>
-                            function changeMainImage(btn, src) {
-                                document.getElementById('main-image').src = src;
+                            let currentImageIndex = 0;
+                            const totalImages = {{ $product->images->count() }};
+                            
+                            function updateImageDisplay(index) {
+                                const btn = document.querySelector(`.thumbnail-btn[data-index="${index}"]`);
+                                if (!btn) return;
+                                
+                                const mainImage = document.getElementById('main-image');
+                                mainImage.style.opacity = '0.5';
+                                setTimeout(() => {
+                                    mainImage.src = btn.dataset.src;
+                                    mainImage.style.opacity = '1';
+                                }, 150);
+
                                 document.querySelectorAll('.thumbnail-btn').forEach(el => {
                                     el.classList.remove('border-black');
                                     el.classList.add('border-transparent', 'hover:border-gray-200');
                                 });
                                 btn.classList.remove('border-transparent', 'hover:border-gray-200');
                                 btn.classList.add('border-black');
+                                currentImageIndex = index;
+                                
+                                // Scroll thumbnail into view if needed
+                                btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                            }
+
+                            function changeMainImage(index) {
+                                updateImageDisplay(index);
+                            }
+                            
+                            function prevImage() {
+                                let newIndex = currentImageIndex - 1;
+                                if (newIndex < 0) newIndex = totalImages - 1;
+                                updateImageDisplay(newIndex);
+                            }
+                            
+                            function nextImage() {
+                                let newIndex = currentImageIndex + 1;
+                                if (newIndex >= totalImages) newIndex = 0;
+                                updateImageDisplay(newIndex);
                             }
                         </script>
                     @endif

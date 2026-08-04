@@ -20,14 +20,16 @@ class ProductService
             ->paginate($perPage);
     }
 
-    public function getActivePaginated(int $perPage = 12, ?string $search = null, ?string $categorySlug = null): LengthAwarePaginator
+    public function getActivePaginated(int $perPage = 12, ?string $search = null, ?string $categorySlug = null, string $sort = 'latest'): LengthAwarePaginator
     {
         return Product::query()
             ->where('status', true)
             ->with(['category', 'images'])
             ->when($search, fn ($q) => $q->where('name', 'like', "%{$search}%"))
             ->when($categorySlug, fn ($q) => $q->whereHas('category', fn ($c) => $c->where('slug', $categorySlug)))
-            ->latest()
+            ->when($sort === 'latest', fn ($q) => $q->latest())
+            ->when($sort === 'price_asc', fn ($q) => $q->orderBy('price', 'asc'))
+            ->when($sort === 'price_desc', fn ($q) => $q->orderBy('price', 'desc'))
             ->paginate($perPage);
     }
 

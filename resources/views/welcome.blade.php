@@ -6,10 +6,10 @@
          x-data="{ 
             activeSlide: 0, 
             slides: [
+                '{{ asset('images/background/background_3.PNG') }}',
                 '{{ asset('images/background/background_1.png') }}',
                 // Tambahkan URL gambar lain di sini dengan format:
                 '{{ asset('images/background/background_2.PNG') }}',
-                '{{ asset('images/background/background_3.PNG') }}',
                 '{{ asset('images/background/background_4.PNG') }}',
                 '{{ asset('images/background/background_5.PNG') }}',
             ],

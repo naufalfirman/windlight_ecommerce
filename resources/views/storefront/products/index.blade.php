@@ -3,7 +3,7 @@
 @section('content')
 <div class="bg-white min-h-screen pb-24">
     {{-- Header with Background Image --}}
-    <div class="relative overflow-hidden border-b border-gray-200 flex items-center justify-center" style="height: 40vh; background-image: url('{{ asset('images/background/background_1.png') }}'); background-size: cover; background-position: center;">
+    <div class="relative overflow-hidden border-b border-gray-200 flex items-center justify-center" style="height: 40vh; background-image: url('{{ asset('images/background/background_3.PNG') }}'); background-size: cover; background-position: center;">
         {{-- Dark Overlay --}}
         <div class="absolute inset-0 bg-black/75"></div>
         {{-- Content --}}
@@ -32,9 +32,12 @@
                 <div class="bg-white lg:sticky lg:top-24 mb-6 lg:mb-0">
                     <h3 class="text-xs font-bold text-black mb-6 uppercase tracking-widest border-b border-gray-100 pb-4">Saring</h3>
                     
-                    <form action="{{ url('/products') }}" method="GET">
+                    <form action="{{ url('/products') }}" method="GET" id="filter-form">
                         @if(request('search'))
                             <input type="hidden" name="search" value="{{ request('search') }}">
+                        @endif
+                        @if(request('sort'))
+                            <input type="hidden" name="sort" value="{{ request('sort') }}">
                         @endif
 
                         <div class="space-y-6">
@@ -64,27 +67,41 @@
 
             {{-- Main Content --}}
             <div class="flex-1">
-                @if(request('search') || request('category'))
-                    <div class="mb-6 flex flex-wrap gap-2 items-center text-sm text-gray-600">
-                        <span class="uppercase tracking-widest text-xs">Menampilkan hasil untuk:</span>
-                        @if(request('search'))
-                            <span class="inline-flex items-center px-3 py-1 bg-gray-100 text-black font-medium text-xs uppercase tracking-widest">
-                                "{{ request('search') }}"
-                                <a href="{{ url('/products?category=' . request('category')) }}" class="ml-2 hover:text-gray-500">&times;</a>
-                            </span>
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+                    <div>
+                        @if(request('search') || request('category'))
+                            <div class="flex flex-wrap gap-2 items-center text-sm text-gray-600">
+                                <span class="uppercase tracking-widest text-xs">Menampilkan hasil untuk:</span>
+                                @if(request('search'))
+                                    <span class="inline-flex items-center px-3 py-1 bg-gray-100 text-black font-medium text-xs uppercase tracking-widest">
+                                        "{{ request('search') }}"
+                                        <a href="{{ request()->fullUrlWithQuery(['search' => null]) }}" class="ml-2 hover:text-gray-500">&times;</a>
+                                    </span>
+                                @endif
+                                @if(request('category'))
+                                    @php $catName = $categories->firstWhere('slug', request('category'))?->name; @endphp
+                                    @if($catName)
+                                        <span class="inline-flex items-center px-3 py-1 bg-gray-100 text-black font-medium text-xs uppercase tracking-widest">
+                                            {{ $catName }}
+                                            <a href="{{ request()->fullUrlWithQuery(['category' => null]) }}" class="ml-2 hover:text-gray-500">&times;</a>
+                                        </span>
+                                    @endif
+                                @endif
+                                <a href="{{ url('/products') }}" class="text-black hover:underline ml-2 text-xs uppercase tracking-widest">Hapus semua</a>
+                            </div>
                         @endif
-                        @if(request('category'))
-                            @php $catName = $categories->firstWhere('slug', request('category'))?->name; @endphp
-                            @if($catName)
-                                <span class="inline-flex items-center px-3 py-1 bg-gray-100 text-black font-medium text-xs uppercase tracking-widest">
-                                    {{ $catName }}
-                                    <a href="{{ url('/products?search=' . request('search')) }}" class="ml-2 hover:text-gray-500">&times;</a>
-                                </span>
-                            @endif
-                        @endif
-                        <a href="{{ url('/products') }}" class="text-black hover:underline ml-2 text-xs uppercase tracking-widest">Hapus semua</a>
                     </div>
-                @endif
+
+                    {{-- Sort Dropdown --}}
+                    <div class="flex items-center gap-3 shrink-0">
+                        <label class="text-xs font-bold text-gray-900 uppercase tracking-widest hidden sm:block">Urutkan:</label>
+                        <select onchange="window.location.href=this.value" class="text-sm border-gray-200 focus:ring-black focus:border-black py-2 pl-3 pr-10 rounded-none w-full sm:w-auto">
+                            <option value="{{ request()->fullUrlWithQuery(['sort' => 'latest']) }}" {{ request('sort') == 'latest' || !request('sort') ? 'selected' : '' }}>Terbaru</option>
+                            <option value="{{ request()->fullUrlWithQuery(['sort' => 'price_asc']) }}" {{ request('sort') == 'price_asc' ? 'selected' : '' }}>Harga: Rendah ke Tinggi</option>
+                            <option value="{{ request()->fullUrlWithQuery(['sort' => 'price_desc']) }}" {{ request('sort') == 'price_desc' ? 'selected' : '' }}>Harga: Tinggi ke Rendah</option>
+                        </select>
+                    </div>
+                </div>
 
                 @if($products->isEmpty())
                     <div class="bg-gray-50 p-16 text-center flex flex-col items-center">

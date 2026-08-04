@@ -26,11 +26,12 @@ class StorefrontController extends Controller
     {
         $search = $request->input('search');
         $categorySlug = $request->input('category');
+        $sort = $request->input('sort', 'latest');
 
-        $products = $this->productService->getActivePaginated(12, $search, $categorySlug);
+        $products = $this->productService->getActivePaginated(12, $search, $categorySlug, $sort);
         $categories = Category::has('products')->get();
 
-        return view('storefront.products.index', compact('products', 'categories', 'search', 'categorySlug'));
+        return view('storefront.products.index', compact('products', 'categories', 'search', 'categorySlug', 'sort'));
     }
 
     public function productDetail(string $slug)
