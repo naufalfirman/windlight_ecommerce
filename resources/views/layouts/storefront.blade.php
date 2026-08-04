@@ -5,19 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Windlight') }}</title>
+    <title>@yield('title', config('app.name', 'Windlight') . ' - Premium Jacket & Fashion Indonesia')</title>
+
+    <meta name="description" content="@yield('meta_description', 'Windlight - Koleksi jaket dan fashion premium Indonesia. Elevate Your Style dengan desain minimalis berkelas.')">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    {{-- Open Graph --}}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ config('app.name', 'Windlight') }}">
+    <meta property="og:title" content="@yield('title', config('app.name', 'Windlight') . ' - Premium Jacket & Fashion Indonesia')">
+    <meta property="og:description" content="@yield('meta_description', 'Windlight - Koleksi jaket dan fashion premium Indonesia. Elevate Your Style dengan desain minimalis berkelas.')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/windlight_black.png') }}">
 
     <meta name="theme-color" content="#2563eb">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
     <link rel="manifest" href="{{ asset('manifest.json') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/icons/icon-192x192.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo.jpg') }}">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        @font-face {
+            font-family: 'JerseyM54';
+            src: url('/font/Jersey M54.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
 </head>
 <body class="font-sans antialiased text-gray-900 bg-white flex flex-col min-h-screen">
     
@@ -165,7 +188,7 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
                 <div class="md:col-span-1 flex flex-col items-start">
                     <a href="{{ url('/') }}" class="mb-6 inline-block">
-                        <img src="{{ asset('images/windlight_black.png') }}" alt="Windlight Logo" class="h-6 object-contain">
+                        <img src="{{ asset('images/windlight_black.png') }}" alt="Windlight Logo" class="h-20 object-contain">
                     </a>
                     <p class="text-sm text-gray-500 leading-relaxed font-light">Kemewahan minimalis dan gaya jalanan kelas atas yang dikurasi khusus untuk Anda. Tingkatkan gaya keseharian Anda dengan koleksi eksklusif kami.</p>
                 </div>
@@ -185,14 +208,15 @@
                         <li><a href="#" class="text-sm text-gray-500 hover:text-black transition-colors">FAQ</a></li>
                         <li><a href="#" class="text-sm text-gray-500 hover:text-black transition-colors">Pengiriman & Pengembalian</a></li>
                         <li><a href="{{ route('track.index') }}" class="text-sm text-gray-500 hover:text-black transition-colors">Lacak Pesanan</a></li>
-                        <li><a href="#" class="text-sm text-gray-500 hover:text-black transition-colors">Hubungi Kami</a></li>
+                        <li><a href="https://wa.me/6285743352981" target="_blank" class="text-sm text-gray-500 hover:text-black transition-colors">Hubungi Kami (WA)</a></li>
+                        <li><a href="mailto:katewinky2827@gmail.com" target="_blank" class="text-sm text-gray-500 hover:text-black transition-colors">Hubungi Kami (Email)</a></li>
                     </ul>
                 </div>
                 
                 <div>
                     <h3 class="text-sm font-bold text-black uppercase tracking-widest mb-6">Legal</h3>
                     <ul class="space-y-4">
-                        <li><a href="#" class="text-sm text-gray-500 hover:text-black transition-colors">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="text-sm text-gray-500 hover:text-black transition-colors">Syarat &amp; Ketentuan</a></li>
                         <li><a href="#" class="text-sm text-gray-500 hover:text-black transition-colors">Kebijakan Privasi</a></li>
                     </ul>
                 </div>

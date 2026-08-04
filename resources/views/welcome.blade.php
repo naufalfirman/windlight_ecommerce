@@ -2,19 +2,42 @@
 
 @section('content')
     {{-- Hero Section --}}
-    <div class="relative bg-gray-50 overflow-hidden h-[70vh] sm:h-[80vh] flex items-center justify-center">
-        {{-- Background Image (Placeholder for fashion banner) --}}
-        <div class="absolute inset-0 bg-gray-200">
-            <div class="absolute inset-0 bg-black/30"></div>
-        </div>
+    <div class="relative bg-gray-900 overflow-hidden h-[70vh] sm:h-[80vh] flex items-center justify-center"
+         x-data="{ 
+            activeSlide: 0, 
+            slides: [
+                '{{ asset('images/background/background_1.png') }}',
+                // Tambahkan URL gambar lain di sini dengan format:
+                '{{ asset('images/background/background_2.png') }}',
+                '{{ asset('images/background/background_3.png') }}',
+                '{{ asset('images/background/background_4.png') }}',
+                '{{ asset('images/background/background_5.png') }}',
+            ],
+            init() {
+                if(this.slides.length > 1) {
+                    setInterval(() => {
+                        this.activeSlide = (this.activeSlide === this.slides.length - 1) ? 0 : this.activeSlide + 1;
+                    }, 5000); // Ganti gambar setiap 5 detik
+                }
+            }
+         }">
+         
+        {{-- Background Slider --}}
+        <template x-for="(slide, index) in slides" :key="index">
+            <div class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out"
+                 :class="activeSlide === index ? 'opacity-100' : 'opacity-0'"
+                 :style="`background-image: url('${slide}')`">
+            </div>
+        </template>
+        
+        {{-- Dark Overlay agar tulisan tetap terbaca --}}
+        <div class="absolute inset-0 bg-black/40 z-0"></div>
         
         <div class="relative max-w-[1440px] mx-auto px-4 lg:px-8 flex flex-col items-center text-center w-full z-10">
-            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-widest uppercase font-serif mb-6 max-w-4xl drop-shadow-md">
-                Elevate Your Style
+            <h1 class="text-7xl sm:text-8xl lg:text-[10rem] text-white uppercase mb-2 drop-shadow-lg relative inline-block" style="font-family: 'JerseyM54', sans-serif; letter-spacing: 0.08em;">
+                WINDLIGHT<span style="font-family: sans-serif; font-size: 0.5em; position: absolute; top: -0.5em; line-height: 1;">®</span>
             </h1>
-            <!-- <p class="text-sm sm:text-base text-gray-200 max-w-2xl mb-10 tracking-widest uppercase font-light">
-                Your Style
-            </p> -->
+            <p class="text-xs sm:text-sm text-white/80 uppercase mb-8" style="letter-spacing: 0.35em;">ELEVATE YOUR STYLE</p>
             <div class="flex flex-col sm:flex-row gap-4">
                 <a href="{{ url('/products') }}" class="inline-flex items-center justify-center px-10 py-4 text-xs font-bold text-black bg-white uppercase tracking-widest hover:bg-black hover:text-white transition-colors duration-300 border border-transparent">
                     Belanja Sekarang

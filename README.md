@@ -1,58 +1,94 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Windlight E-Commerce
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+<div align="center">
+  <img src="public/images/windlight_black.png" alt="Windlight Logo" width="300"/>
+  <br>
+  <h3>Premium Jacket & Fashion Indonesia</h3>
+  <p>A full-stack, responsive e-commerce web application built with Laravel, Livewire, and Tailwind CSS.</p>
+</div>
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📖 Overview
+**Windlight** is a modern, premium e-commerce platform designed for a streetwear and jacket fashion brand. It features a custom-built storefront with a highly optimized, mobile-first user experience. The application includes a comprehensive product catalog, dynamic filtering, a custom image gallery, a shopping cart system, and an integrated WhatsApp checkout flow. 
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Built with performance, SEO, and aesthetics in mind, Windlight serves as a showcase of modern full-stack web development using the TALL stack (Tailwind, Alpine, Laravel, Livewire).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## ✨ Key Features
 
-## Learning Laravel
+### 🛍️ Storefront & User Experience
+- **Premium UI/UX:** Minimalist, high-end design using Tailwind CSS with custom typography (Jersey M54 for branding, Barlow Condensed for headings, and Inter for body text).
+- **Mobile-First Design:** Features like sticky bottom navigation for cart/checkout and off-canvas mobile filters provide a native-app-like experience.
+- **Product Catalog & Filtering:** Dynamic, category-based filtering allowing users to seamlessly browse products.
+- **Interactive Product Details:** Custom thumbnail-to-main-image gallery switching.
+- **WhatsApp Checkout Integration:** Streamlined order processing that formats cart data into a structured WhatsApp message for easy seller-buyer communication.
+- **Localization:** Fully localized in Indonesian (ID) for the target market.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### ⚙️ Admin & Backend
+- **Admin Dashboard:** Secure backend for managing the product catalog, categories, and orders.
+- **Product Lifecycle Management (CRUD):** Advanced product service handling image uploads, dynamic updates, and automatic cleanup of orphaned image files.
+- **Livewire Integration:** Reactive UI components for real-time state management without page reloads.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 🚀 SEO & Performance
+- **Dynamic XML Sitemap:** Automated generation of `sitemap.xml` for all products and categories to ensure optimal Google Search Console indexing.
+- **Per-Page SEO:** Dynamic Meta Descriptions, Canonical URLs, and Open Graph (OG) tags tailored for each product.
+- **Robots.txt Configuration:** Proper crawler directives integrated natively.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 🛠️ Tech Stack
+- **Backend:** Laravel 11 (PHP)
+- **Frontend:** Livewire 3, Blade Templates, Alpine.js
+- **Styling:** Tailwind CSS
+- **Database:** MySQL / SQLite
+- **Assets:** Vite
 
-## Agentic Development
+## 🚀 Getting Started
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Prerequisites
+- PHP >= 8.2
+- Composer
+- Node.js & NPM
 
-```bash
-composer require laravel/boost --dev
+### Installation
 
-php artisan boost:install
-```
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/yourusername/windlight_ecommerce.git
+   cd windlight_ecommerce
+   ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+2. **Install PHP dependencies:**
+   ```bash
+   composer install
+   ```
 
-## Contributing
+3. **Install JavaScript dependencies:**
+   ```bash
+   npm install
+   npm run build
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. **Environment Setup:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   *Configure your database settings in the `.env` file and set `APP_URL=https://windlight.store` (or localhost for development).*
 
-## Code of Conduct
+5. **Run Migrations & Seeders:**
+   ```bash
+   php artisan migrate --seed
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+6. **Serve the application:**
+   ```bash
+   php artisan serve
+   ```
 
-## Security Vulnerabilities
+## 📸 Screenshots
+*(We recommend taking a few screenshots of your Homepage, Product Catalog, Product Detail, and Mobile View, then placing them in a `/docs` folder and linking them here to make your GitHub repo stand out!)*
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 👨‍💻 Author
+- **[Your Name/Username]** - *Full-Stack Developer* - [Link to your LinkedIn/Portfolio]
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+*This project was developed as a showcase of full-stack Laravel development capabilities, focusing on e-commerce architecture, premium UI design, and technical SEO best practices.*

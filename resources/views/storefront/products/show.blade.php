@@ -1,5 +1,8 @@
 @extends('layouts.storefront')
 
+@section('title', $product->name . ' - Windlight')
+@section('meta_description', Str::limit(strip_tags($product->description ?? 'Beli ' . $product->name . ' di Windlight. Koleksi fashion premium Indonesia.'), 155))
+
 @section('content')
 <div class="bg-white min-h-screen py-8 sm:py-12">
     <div class="max-w-[1440px] mx-auto px-4 lg:px-8">
