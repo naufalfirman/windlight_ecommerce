@@ -2,7 +2,7 @@
 
 <a href="{{ route('products.show', $product->slug) }}" class="group block bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden">
     {{-- Image Container --}}
-    <div class="relative aspect-[3/4] bg-gray-50 overflow-hidden flex items-center justify-center">
+    <div class="relative aspect-square bg-gray-50 overflow-hidden flex items-center justify-center">
         @if($product->images->first())
             <img src="{{ Storage::url($product->images->first()->image) }}" alt="{{ $product->name }}" 
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">

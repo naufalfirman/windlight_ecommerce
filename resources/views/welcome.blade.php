@@ -8,10 +8,10 @@
             slides: [
                 '{{ asset('images/background/background_1.png') }}',
                 // Tambahkan URL gambar lain di sini dengan format:
-                '{{ asset('images/background/background_2.png') }}',
-                '{{ asset('images/background/background_3.png') }}',
-                '{{ asset('images/background/background_4.png') }}',
-                '{{ asset('images/background/background_5.png') }}',
+                '{{ asset('images/background/background_2.PNG') }}',
+                '{{ asset('images/background/background_3.PNG') }}',
+                '{{ asset('images/background/background_4.PNG') }}',
+                '{{ asset('images/background/background_5.PNG') }}',
             ],
             init() {
                 if(this.slides.length > 1) {
@@ -34,12 +34,12 @@
         <div class="absolute inset-0 bg-black/40 z-0"></div>
         
         <div class="relative max-w-[1440px] mx-auto px-4 lg:px-8 flex flex-col items-center text-center w-full z-10">
-            <h1 class="text-7xl sm:text-8xl lg:text-[10rem] text-white uppercase mb-2 drop-shadow-lg relative inline-block" style="font-family: 'JerseyM54', sans-serif; letter-spacing: 0.08em;">
+            <h1 class="text-white uppercase mb-2 drop-shadow-lg relative inline-block" style="font-family: 'JerseyM54', sans-serif; letter-spacing: 0.08em; font-size: clamp(2.5rem, 10vw, 8rem);">
                 WINDLIGHT<span style="font-family: sans-serif; font-size: 0.5em; position: absolute; top: -0.5em; line-height: 1;">®</span>
             </h1>
             <p class="text-xs sm:text-sm text-white/80 uppercase mb-8" style="letter-spacing: 0.35em;">ELEVATE YOUR STYLE</p>
             <div class="flex flex-col sm:flex-row gap-4">
-                <a href="{{ url('/products') }}" class="inline-flex items-center justify-center px-10 py-4 text-xs font-bold text-black bg-white uppercase tracking-widest hover:bg-black hover:text-white transition-colors duration-300 border border-transparent">
+                <a href="{{ url('/products') }}" class="inline-flex items-center justify-center font-bold text-black bg-white uppercase tracking-widest hover:bg-black hover:text-white transition-colors duration-300 border border-transparent" style="padding: 0.6rem 1.5rem; font-size: 0.65rem;">
                     Belanja Sekarang
                 </a>
             </div>
@@ -72,7 +72,7 @@
     <div id="featured" class="bg-white border-t border-gray-200">
         <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-20">
             <div class="flex flex-col items-center mb-12">
-                <h2 class="text-2xl lg:text-3xl font-serif text-black uppercase tracking-widest mb-4">Arsip Pilihan</h2>
+                <h2 class="text-2xl lg:text-3xl font-serif text-black uppercase tracking-widest mb-4">Produk</h2>
                 <div class="w-12 h-0.5 bg-black"></div>
             </div>
 

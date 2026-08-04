@@ -2,11 +2,15 @@
 
 @section('content')
 <div class="bg-white min-h-screen pb-24">
-    {{-- Header --}}
-    <div class="bg-gray-50 border-b border-gray-100 py-12 lg:py-16">
-        <div class="max-w-[1440px] mx-auto px-4 lg:px-8 text-center">
-            <h1 class="text-3xl lg:text-4xl font-serif font-bold text-black uppercase tracking-widest">Koleksi Arsip</h1>
-            <p class="mt-4 text-sm text-gray-500 uppercase tracking-widest">Jelajahi koleksi lengkap produk berkualitas tinggi kami.</p>
+    {{-- Header with Background Image --}}
+    <div class="relative overflow-hidden border-b border-gray-200 flex items-center justify-center" style="height: 40vh; background-image: url('{{ asset('images/background/background_1.png') }}'); background-size: cover; background-position: center;">
+        {{-- Dark Overlay --}}
+        <div class="absolute inset-0 bg-black/75"></div>
+        {{-- Content --}}
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-white uppercase tracking-widest drop-shadow-lg font-serif" style="font-size: clamp(1.5rem, 5vw, 3rem);">Koleksi</h1>
+            <div class="w-12 h-0.5 bg-white/60 mx-auto mt-3 mb-3"></div>
+            <p class="text-white/80 uppercase tracking-widest" style="font-size: clamp(0.65rem, 1.5vw, 0.875rem);">Jelajahi koleksi lengkap produk berkualitas tinggi kami.</p>
         </div>
     </div>
 
