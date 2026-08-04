@@ -1,44 +1,54 @@
 @extends('layouts.storefront')
 
 @section('content')
-<div class="bg-gray-50/30 min-h-screen pb-24">
+<div class="bg-white min-h-screen pb-24">
     {{-- Header --}}
-    <div class="bg-white border-b border-gray-100 py-8">
-        <div class="max-w-7xl mx-auto px-4 lg:px-8">
-            <h1 class="text-3xl font-bold text-gray-900">All Products</h1>
-            <p class="mt-2 text-gray-500">Explore our complete collection of high-quality items.</p>
+    <div class="bg-gray-50 border-b border-gray-100 py-12 lg:py-16">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-8 text-center">
+            <h1 class="text-3xl lg:text-4xl font-serif font-bold text-black uppercase tracking-widest">Koleksi Arsip</h1>
+            <p class="mt-4 text-sm text-gray-500 uppercase tracking-widest">Jelajahi koleksi lengkap produk berkualitas tinggi kami.</p>
         </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 lg:px-8 pt-8">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-8 pt-8">
         <div class="flex flex-col lg:flex-row gap-8">
             
-            {{-- Sidebar Filters --}}
-            <aside class="w-full lg:w-64 flex-shrink-0">
-                <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm sticky top-24">
-                    <h3 class="text-sm font-semibold text-gray-900 mb-4 uppercase tracking-wider">Filters</h3>
+            {{-- Mobile Top Sticky Filter Bar --}}
+            <div class="lg:hidden sticky top-[60px] z-40 bg-white border-b border-gray-100 py-3 -mx-4 px-4 flex justify-between items-center">
+                <button type="button" class="flex items-center gap-2 text-sm font-medium text-black uppercase tracking-widest border border-gray-200 px-4 py-2 hover:bg-gray-50" onclick="document.getElementById('mobile-filter').classList.toggle('hidden')">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                    </svg>
+                    Saring
+                </button>
+            </div>
+
+            {{-- Sidebar Filters (Hidden on Mobile) --}}
+            <aside id="mobile-filter" class="hidden lg:block w-full lg:w-64 flex-shrink-0">
+                <div class="bg-white lg:sticky lg:top-24 mb-6 lg:mb-0">
+                    <h3 class="text-xs font-bold text-black mb-6 uppercase tracking-widest border-b border-gray-100 pb-4">Saring</h3>
                     
                     <form action="{{ url('/products') }}" method="GET">
                         @if(request('search'))
                             <input type="hidden" name="search" value="{{ request('search') }}">
                         @endif
 
-                        <div class="space-y-4">
+                        <div class="space-y-6">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
-                                <div class="space-y-2">
+                                <label class="block text-xs font-bold text-gray-900 mb-4 uppercase tracking-widest">Kategori</label>
+                                <div class="space-y-3">
                                     <div class="flex items-center">
                                         <input type="radio" name="category" value="" id="cat-all" onchange="this.form.submit()" 
-                                            class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                                            class="h-4 w-4 text-black border-gray-300 focus:ring-black"
                                             {{ !request('category') ? 'checked' : '' }}>
-                                        <label for="cat-all" class="ml-3 text-sm text-gray-600">All Categories</label>
+                                        <label for="cat-all" class="ml-3 text-sm text-gray-600 hover:text-black cursor-pointer transition-colors">Semua Kategori</label>
                                     </div>
                                     @foreach($categories as $category)
                                         <div class="flex items-center">
                                             <input type="radio" name="category" value="{{ $category->slug }}" id="cat-{{ $category->id }}" onchange="this.form.submit()"
-                                                class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                                                class="h-4 w-4 text-black border-gray-300 focus:ring-black"
                                                 {{ request('category') === $category->slug ? 'checked' : '' }}>
-                                            <label for="cat-{{ $category->id }}" class="ml-3 text-sm text-gray-600">{{ $category->name }}</label>
+                                            <label for="cat-{{ $category->id }}" class="ml-3 text-sm text-gray-600 hover:text-black cursor-pointer transition-colors">{{ $category->name }}</label>
                                         </div>
                                     @endforeach
                                 </div>
@@ -52,35 +62,35 @@
             <div class="flex-1">
                 @if(request('search') || request('category'))
                     <div class="mb-6 flex flex-wrap gap-2 items-center text-sm text-gray-600">
-                        <span>Showing results for:</span>
+                        <span class="uppercase tracking-widest text-xs">Menampilkan hasil untuk:</span>
                         @if(request('search'))
-                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-medium">
+                            <span class="inline-flex items-center px-3 py-1 bg-gray-100 text-black font-medium text-xs uppercase tracking-widest">
                                 "{{ request('search') }}"
-                                <a href="{{ url('/products?category=' . request('category')) }}" class="ml-2 hover:text-blue-900">&times;</a>
+                                <a href="{{ url('/products?category=' . request('category')) }}" class="ml-2 hover:text-gray-500">&times;</a>
                             </span>
                         @endif
                         @if(request('category'))
                             @php $catName = $categories->firstWhere('slug', request('category'))?->name; @endphp
                             @if($catName)
-                                <span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-medium">
-                                    Category: {{ $catName }}
-                                    <a href="{{ url('/products?search=' . request('search')) }}" class="ml-2 hover:text-blue-900">&times;</a>
+                                <span class="inline-flex items-center px-3 py-1 bg-gray-100 text-black font-medium text-xs uppercase tracking-widest">
+                                    {{ $catName }}
+                                    <a href="{{ url('/products?search=' . request('search')) }}" class="ml-2 hover:text-gray-500">&times;</a>
                                 </span>
                             @endif
                         @endif
-                        <a href="{{ url('/products') }}" class="text-blue-600 hover:underline ml-2">Clear all</a>
+                        <a href="{{ url('/products') }}" class="text-black hover:underline ml-2 text-xs uppercase tracking-widest">Hapus semua</a>
                     </div>
                 @endif
 
                 @if($products->isEmpty())
-                    <div class="bg-white rounded-2xl p-16 text-center border border-gray-100 shadow-sm flex flex-col items-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-gray-200 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div class="bg-gray-50 p-16 text-center flex flex-col items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-gray-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
-                        <h3 class="text-lg font-medium text-gray-900 mb-1">No products found</h3>
-                        <p class="text-gray-500 max-w-md mx-auto">Try adjusting your search or filters to find what you're looking for.</p>
-                        <a href="{{ url('/products') }}" class="mt-6 inline-flex items-center px-4 py-2 text-sm font-medium text-blue-600 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors">
-                            Clear all filters
+                        <h3 class="text-base font-medium text-gray-900 mb-2 uppercase tracking-widest">Produk tidak ditemukan</h3>
+                        <p class="text-sm text-gray-500 max-w-md mx-auto">Coba sesuaikan pencarian atau filter untuk menemukan apa yang Anda cari.</p>
+                        <a href="{{ url('/products') }}" class="mt-8 inline-flex items-center px-8 py-3 text-xs font-bold text-black border border-black hover:bg-black hover:text-white transition-colors uppercase tracking-widest">
+                            Hapus Saringan
                         </a>
                     </div>
                 @else
@@ -91,7 +101,7 @@
                     </div>
 
                     @if($products->hasPages())
-                        <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
+                        <div class="mt-12 flex justify-center">
                             {{ $products->links() }}
                         </div>
                     @endif

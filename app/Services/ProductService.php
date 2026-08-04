@@ -66,9 +66,18 @@ class ProductService
         $data['slug'] = Str::slug($data['name']);
         $product->update($data);
 
-        foreach ($images as $image) {
-            $path = $image->store('products', 'public');
-            $product->images()->create(['image' => $path]);
+        if (!empty($images)) {
+            // Delete old images first
+            foreach ($product->images as $oldImage) {
+                Storage::disk('public')->delete($oldImage->image);
+                $oldImage->delete();
+            }
+
+            // Store new images
+            foreach ($images as $image) {
+                $path = $image->store('products', 'public');
+                $product->images()->create(['image' => $path]);
+            }
         }
 
         // Sync variants: simple way is to delete all and recreate, or update existing.

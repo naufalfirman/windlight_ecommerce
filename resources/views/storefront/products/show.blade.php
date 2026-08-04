@@ -1,15 +1,15 @@
 @extends('layouts.storefront')
 
 @section('content')
-<div class="bg-gray-50/30 min-h-screen py-8 sm:py-12">
-    <div class="max-w-7xl mx-auto px-4 lg:px-8">
+<div class="bg-white min-h-screen py-8 sm:py-12">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-8">
         
         {{-- Breadcrumbs --}}
         <nav class="flex text-sm text-gray-500 mb-8" aria-label="Breadcrumb">
             <ol class="inline-flex items-center space-x-2">
-                <li><a href="{{ url('/') }}" class="hover:text-gray-900">Home</a></li>
+                <li><a href="{{ url('/') }}" class="hover:text-gray-900">Beranda</a></li>
                 <li><svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg></li>
-                <li><a href="{{ url('/products') }}" class="hover:text-gray-900">Products</a></li>
+                <li><a href="{{ url('/products') }}" class="hover:text-gray-900">Produk</a></li>
                 @if($product->category)
                     <li><svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg></li>
                     <li><a href="{{ url('/products?category=' . $product->category->slug) }}" class="hover:text-gray-900">{{ $product->category->name }}</a></li>
@@ -26,7 +26,7 @@
                 <div class="w-full lg:w-1/2 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-gray-100">
                     <div class="aspect-[4/3] bg-gray-50 rounded-2xl overflow-hidden relative mb-4">
                         @if($product->images->first())
-                            <img src="{{ Storage::url($product->images->first()->image) }}" alt="{{ $product->name }}" class="w-full h-full object-cover">
+                            <img id="main-image" src="{{ Storage::url($product->images->first()->image) }}" alt="{{ $product->name }}" class="w-full h-full object-cover">
                         @else
                             <div class="w-full h-full flex items-center justify-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-20 h-20 text-gray-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -38,13 +38,24 @@
                     
                     {{-- Thumbnails (If more than 1 image) --}}
                     @if($product->images->count() > 1)
-                        <div class="flex gap-4 overflow-x-auto pb-2">
+                        <div class="flex gap-4 overflow-x-auto pb-2" id="thumbnail-container">
                             @foreach($product->images as $image)
-                                <button class="w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden border-2 {{ $loop->first ? 'border-blue-600' : 'border-transparent hover:border-gray-200' }} transition-colors">
-                                    <img src="{{ Storage::url($image->image) }}" alt="Thumbnail" class="w-full h-full object-cover">
+                                <button onclick="changeMainImage(this, '{{ Storage::url($image->image) }}')" class="thumbnail-btn w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden border-2 {{ $loop->first ? 'border-black' : 'border-transparent hover:border-gray-200' }} transition-colors">
+                                    <img src="{{ Storage::url($image->image) }}" alt="Thumbnail" class="w-full h-full object-cover pointer-events-none">
                                 </button>
                             @endforeach
                         </div>
+                        <script>
+                            function changeMainImage(btn, src) {
+                                document.getElementById('main-image').src = src;
+                                document.querySelectorAll('.thumbnail-btn').forEach(el => {
+                                    el.classList.remove('border-black');
+                                    el.classList.add('border-transparent', 'hover:border-gray-200');
+                                });
+                                btn.classList.remove('border-transparent', 'hover:border-gray-200');
+                                btn.classList.add('border-black');
+                            }
+                        </script>
                     @endif
                 </div>
 
@@ -52,43 +63,43 @@
                 <div class="w-full lg:w-1/2 p-6 sm:p-10 flex flex-col justify-center">
                     <div class="mb-6">
                         @if($product->category)
-                            <a href="{{ url('/products?category=' . $product->category->slug) }}" class="text-sm font-semibold text-blue-600 tracking-wide uppercase hover:underline">
+                            <a href="{{ url('/products?category=' . $product->category->slug) }}" class="text-xs font-bold text-gray-500 tracking-widest uppercase hover:text-black">
                                 {{ $product->category->name }}
                             </a>
                         @endif
-                        <h1 class="mt-2 text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">{{ $product->name }}</h1>
+                        <h1 class="mt-2 text-3xl sm:text-4xl font-serif text-black tracking-widest uppercase">{{ $product->name }}</h1>
                         
                         <div class="mt-4 flex items-center gap-4">
-                            <p class="text-3xl font-bold text-gray-900" id="product-price" data-base-price="{{ $product->price }}">
+                            <p class="text-3xl font-bold text-black" id="product-price" data-base-price="{{ $product->price }}">
                                 Rp {{ number_format($product->price, 0, ',', '.') }}
                             </p>
                             @php
                                 $totalStock = $product->variants->count() > 0 ? $product->variants->sum('stock') : $product->stock;
                             @endphp
-                            <span id="product-stock-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $totalStock > 0 ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700' }}">
+                            <span id="product-stock-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-none text-xs font-bold uppercase tracking-widest {{ $totalStock > 0 ? 'bg-gray-100 text-black' : 'bg-red-50 text-red-700' }}">
                                 {{ $totalStock > 0 ? "In Stock ({$totalStock})" : 'Out of Stock' }}
                             </span>
                         </div>
                     </div>
 
                     <div class="prose prose-sm sm:prose text-gray-500 mb-6 max-w-none">
-                        <p>{!! nl2br(e($product->description ?? 'No description available for this product.')) !!}</p>
+                        <p>{!! nl2br(e($product->description ?? 'Deskripsi tidak tersedia untuk produk ini.')) !!}</p>
                     </div>
                     
                     @if($product->note_to_buyer)
-                        <div class="bg-blue-50/50 border border-blue-100 p-4 rounded-xl mb-6">
-                            <h4 class="text-sm font-semibold text-blue-800 mb-1 flex items-center gap-2">
+                        <div class="bg-gray-50 border border-gray-200 p-4 rounded-none mb-6">
+                            <h4 class="text-xs font-bold text-black uppercase tracking-widest mb-1 flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                 Catatan dari Penjual
                             </h4>
-                            <p class="text-sm text-blue-700">{!! nl2br(e($product->note_to_buyer)) !!}</p>
+                            <p class="text-sm text-gray-700 font-light">{!! nl2br(e($product->note_to_buyer)) !!}</p>
                         </div>
                     @endif
 
                     <div class="border-t border-gray-100 pt-6 mb-8 space-y-6">
                         <div class="flex items-center gap-4 text-sm text-gray-600">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
-                            <span>Weight: <span class="font-medium text-gray-900">{{ $product->weight }} grams</span></span>
+                            <span>Berat: <span class="font-medium text-gray-900">{{ $product->weight }} gram</span></span>
                         </div>
 
                         {{-- Add to Cart Form --}}
@@ -106,12 +117,12 @@
                                 <div class="space-y-4 mb-6">
                                     @if($sizes->count() > 0)
                                         <div>
-                                            <label class="block text-sm font-medium text-gray-700 mb-2">Pilih Ukuran</label>
+                                            <label class="block text-xs font-bold text-black uppercase tracking-widest mb-2">Pilih Ukuran</label>
                                             <div class="flex flex-wrap gap-2">
                                                 @foreach($sizes as $size)
                                                     <label class="cursor-pointer">
                                                         <input type="radio" name="size" value="{{ $size }}" class="peer sr-only variant-selector" required>
-                                                        <span class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium border border-gray-200 rounded-lg peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-700 hover:bg-gray-50 transition-colors">
+                                                        <span class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium border border-gray-200 peer-checked:border-black peer-checked:bg-black peer-checked:text-white hover:border-black hover:text-black transition-colors">
                                                             {{ $size }}
                                                         </span>
                                                     </label>
@@ -122,12 +133,12 @@
 
                                     @if($colors->count() > 0)
                                         <div>
-                                            <label class="block text-sm font-medium text-gray-700 mb-2">Pilih Warna</label>
+                                            <label class="block text-xs font-bold text-black uppercase tracking-widest mb-2">Pilih Warna</label>
                                             <div class="flex flex-wrap gap-2">
                                                 @foreach($colors as $color)
                                                     <label class="cursor-pointer">
                                                         <input type="radio" name="color" value="{{ $color }}" class="peer sr-only variant-selector" required>
-                                                        <span class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium border border-gray-200 rounded-lg peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-700 hover:bg-gray-50 transition-colors">
+                                                        <span class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium border border-gray-200 peer-checked:border-black peer-checked:bg-black peer-checked:text-white hover:border-black hover:text-black transition-colors">
                                                             {{ $color }}
                                                         </span>
                                                     </label>
@@ -138,20 +149,21 @@
                                 </div>
                             @endif
 
-                            <div class="mt-8 flex flex-col sm:flex-row gap-3">
-                                <div class="w-full sm:w-28 relative flex items-center border border-gray-200 rounded-xl overflow-hidden bg-white shrink-0">
-                                    <button type="button" class="w-10 h-11 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" onclick="document.getElementById('qty').stepDown()">-</button>
-                                    <input type="number" id="qty" name="quantity" value="1" min="1" max="{{ $totalStock }}" class="w-full h-11 text-center text-sm font-medium border-0 focus:ring-0 p-0" {{ $totalStock === 0 ? 'disabled' : '' }}>
-                                    <button type="button" class="w-10 h-11 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" onclick="document.getElementById('qty').stepUp()">+</button>
+                            {{-- Sticky Bottom Bar on Mobile --}}
+                            <div class="mt-8 flex flex-col sm:flex-row gap-3 fixed bottom-0 left-0 right-0 sm:relative sm:bottom-auto sm:left-auto sm:right-auto p-4 sm:p-0 bg-white sm:bg-transparent border-t border-gray-200 sm:border-none z-40">
+                                <div class="hidden sm:flex w-full sm:w-28 relative items-center border border-gray-300 overflow-hidden bg-white shrink-0 h-[48px]">
+                                    <button type="button" class="w-10 h-full flex items-center justify-center text-gray-500 hover:text-black hover:bg-gray-50 transition-colors" onclick="document.getElementById('qty').stepDown()">-</button>
+                                    <input type="number" id="qty" name="quantity" value="1" min="1" max="{{ $totalStock }}" class="w-full h-full text-center text-sm font-bold border-0 focus:ring-0 p-0" {{ $totalStock === 0 ? 'disabled' : '' }}>
+                                    <button type="button" class="w-10 h-full flex items-center justify-center text-gray-500 hover:text-black hover:bg-gray-50 transition-colors" onclick="document.getElementById('qty').stepUp()">+</button>
                                 </div>
                                 
-                                <div class="flex-1 flex flex-col sm:flex-row gap-3">
-                                    <button type="submit" name="action" value="add_to_cart" id="add-to-cart-btn" @disabled($totalStock === 0) class="flex-1 flex items-center justify-center gap-2 bg-white text-blue-600 border border-blue-600 font-medium px-4 py-3 rounded-xl hover:bg-blue-50 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                                        <span id="btn-cart-text" class="whitespace-nowrap text-sm">{{ $totalStock === 0 ? 'Habis' : '+ Keranjang' }}</span>
+                                <div class="flex-1 flex flex-row gap-3">
+                                    <button type="submit" name="action" value="add_to_cart" id="add-to-cart-btn" @disabled($totalStock === 0) class="flex-1 flex items-center justify-center gap-2 bg-white text-black border border-black font-bold text-xs uppercase tracking-widest px-4 h-[48px] hover:bg-black hover:text-white transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                                        <span id="btn-cart-text" class="whitespace-nowrap">{{ $totalStock === 0 ? 'Habis' : '+ Keranjang' }}</span>
                                     </button>
-                                    <button type="submit" name="action" value="buy_now" id="buy-now-btn" @disabled($totalStock === 0) class="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white font-medium px-4 py-3 rounded-xl hover:bg-blue-700 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
-                                        <span id="btn-buy-text" class="whitespace-nowrap text-sm">{{ $totalStock === 0 ? 'Habis' : 'Beli Sekarang' }}</span>
+                                    <button type="submit" name="action" value="buy_now" id="buy-now-btn" @disabled($totalStock === 0) class="flex-1 flex items-center justify-center gap-2 bg-black text-white border border-black font-bold text-xs uppercase tracking-widest px-4 h-[48px] hover:bg-gray-900 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                                        <span id="btn-buy-text" class="whitespace-nowrap">{{ $totalStock === 0 ? 'Habis' : 'Beli Sekarang' }}</span>
                                     </button>
                                 </div>
                             </div>
@@ -211,16 +223,16 @@
                                     // Update stock & UI
                                     qtyInput.max = match.stock;
                                     if (match.stock > 0) {
-                                        stockBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700';
-                                        stockBadge.innerText = `In Stock (${match.stock})`;
+                                        stockBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-none text-xs font-bold uppercase tracking-widest bg-gray-100 text-black';
+                                        stockBadge.innerText = `Tersedia (${match.stock})`;
                                         qtyInput.disabled = false;
                                         cartBtn.disabled = false;
                                         buyBtn.disabled = false;
                                         btnCartText.innerText = '+ Keranjang';
                                         btnBuyText.innerText = 'Beli Sekarang';
                                     } else {
-                                        stockBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-50 text-red-700';
-                                        stockBadge.innerText = 'Out of Stock';
+                                        stockBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-none text-xs font-bold uppercase tracking-widest bg-red-50 text-red-700';
+                                        stockBadge.innerText = 'Habis';
                                         qtyInput.disabled = true;
                                         cartBtn.disabled = true;
                                         buyBtn.disabled = true;
@@ -240,8 +252,8 @@
 
         {{-- Related Products --}}
         @if($relatedProducts->count() > 0)
-        <div class="mt-16 sm:mt-24">
-            <h2 class="text-2xl font-bold text-gray-900 mb-8">You might also like</h2>
+        <div class="mt-16 sm:mt-24 pb-24 sm:pb-0">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">Mungkin Anda juga suka</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 @foreach($relatedProducts as $related)
                     <x-storefront.product-card :product="$related" />

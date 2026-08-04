@@ -2,77 +2,71 @@
 
 @section('content')
     {{-- Hero Section --}}
-    <div class="relative bg-blue-600 overflow-hidden">
-        <div class="absolute inset-0">
-            <svg class="absolute right-0 top-0 transform translate-x-1/3 -translate-y-1/4" width="800" height="800" fill="none" viewBox="0 0 800 800">
-                <circle cx="400" cy="400" r="400" fill="url(#hero-gradient)" fill-opacity="0.2"/>
-                <defs>
-                    <radialGradient id="hero-gradient" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 400) rotate(90) scale(400)">
-                        <stop stop-color="#fff"/>
-                        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-                    </radialGradient>
-                </defs>
-            </svg>
+    <div class="relative bg-gray-50 overflow-hidden h-[70vh] sm:h-[80vh] flex items-center justify-center">
+        {{-- Background Image (Placeholder for fashion banner) --}}
+        <div class="absolute inset-0 bg-gray-200">
+            <div class="absolute inset-0 bg-black/30"></div>
         </div>
         
-        <div class="relative max-w-7xl mx-auto px-4 lg:px-8 pt-20 pb-24 sm:pt-24 sm:pb-32 flex flex-col items-center text-center">
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 max-w-3xl">
-                Discover the Best Products for Your Lifestyle
+        <div class="relative max-w-[1440px] mx-auto px-4 lg:px-8 flex flex-col items-center text-center w-full z-10">
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-widest uppercase font-serif mb-6 max-w-4xl drop-shadow-md">
+                Elevate Your Style
             </h1>
-            <p class="text-lg sm:text-xl text-blue-100 max-w-2xl mb-10">
-                Shop our curated collection of high-quality items designed to elevate your everyday experience. Fast shipping and guaranteed satisfaction.
-            </p>
+            <!-- <p class="text-sm sm:text-base text-gray-200 max-w-2xl mb-10 tracking-widest uppercase font-light">
+                Your Style
+            </p> -->
             <div class="flex flex-col sm:flex-row gap-4">
-                <a href="{{ url('/products') }}" class="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold text-blue-600 bg-white rounded-xl hover:bg-gray-50 transition-colors shadow-sm">
-                    Shop Now
-                </a>
-                <a href="#featured" class="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold text-white bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30 rounded-xl transition-colors backdrop-blur-sm">
-                    View Featured
+                <a href="{{ url('/products') }}" class="inline-flex items-center justify-center px-10 py-4 text-xs font-bold text-black bg-white uppercase tracking-widest hover:bg-black hover:text-white transition-colors duration-300 border border-transparent">
+                    Belanja Sekarang
                 </a>
             </div>
         </div>
     </div>
 
-    {{-- Categories Grid --}}
+    <!-- {{-- Categories Grid --}}
     @if($categories->count() > 0)
-    <div class="max-w-7xl mx-auto px-4 lg:px-8 py-16">
-        <div class="flex items-center justify-between mb-8">
-            <h2 class="text-2xl font-bold text-gray-900">Shop by Category</h2>
-            <a href="{{ url('/products') }}" class="text-sm font-medium text-blue-600 hover:text-blue-700">Browse all &rarr;</a>
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-20">
+        <div class="flex flex-col items-center mb-12">
+            <h2 class="text-2xl lg:text-3xl font-serif text-black uppercase tracking-widest mb-4">Categories</h2>
+            <div class="w-12 h-0.5 bg-black"></div>
         </div>
         
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
             @foreach($categories->take(4) as $category)
-                <a href="{{ url('/products?category=' . $category->slug) }}" class="group relative flex flex-col items-center justify-center p-6 bg-gray-50 rounded-2xl hover:bg-blue-50 border border-gray-100 transition-colors">
-                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-4 group-hover:scale-110 transition-transform">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-                        </svg>
+                <a href="{{ url('/products?category=' . $category->slug) }}" class="group block relative overflow-hidden bg-gray-50 aspect-[3/4]">
+                    <div class="absolute inset-0 bg-gray-200 group-hover:scale-105 transition-transform duration-700"></div>
+                    <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-white font-serif uppercase tracking-widest text-sm lg:text-base border border-white px-6 py-3 bg-black/30 backdrop-blur-sm group-hover:bg-black/50 transition-colors">{{ $category->name }}</span>
                     </div>
-                    <span class="font-medium text-gray-900 group-hover:text-blue-700">{{ $category->name }}</span>
                 </a>
             @endforeach
         </div>
     </div>
-    @endif
+    @endif -->
 
     {{-- Featured Products --}}
-    <div id="featured" class="bg-gray-50/50 border-t border-gray-100">
-        <div class="max-w-7xl mx-auto px-4 lg:px-8 py-16 sm:py-24">
-            <div class="flex items-center justify-between mb-8">
-                <h2 class="text-2xl font-bold text-gray-900">Featured Products</h2>
-                <a href="{{ url('/products') }}" class="text-sm font-medium text-blue-600 hover:text-blue-700">View all &rarr;</a>
+    <div id="featured" class="bg-white border-t border-gray-200">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-20">
+            <div class="flex flex-col items-center mb-12">
+                <h2 class="text-2xl lg:text-3xl font-serif text-black uppercase tracking-widest mb-4">Arsip Pilihan</h2>
+                <div class="w-12 h-0.5 bg-black"></div>
             </div>
 
             @if($featuredProducts->isEmpty())
-                <div class="bg-white rounded-2xl p-12 text-center border border-gray-100">
-                    <p class="text-gray-500">No products available at the moment.</p>
+                <div class="p-12 text-center">
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Belum ada produk saat ini.</p>
                 </div>
             @else
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
                     @foreach($featuredProducts as $product)
                         <x-storefront.product-card :product="$product" />
                     @endforeach
+                </div>
+                <div class="mt-16 text-center">
+                    <a href="{{ url('/products') }}" class="inline-flex items-center justify-center px-10 py-4 text-xs font-bold text-black uppercase tracking-widest hover:bg-black hover:text-white transition-colors duration-300 border border-black">
+                        Lihat Semua Koleksi
+                    </a>
                 </div>
             @endif
         </div>
